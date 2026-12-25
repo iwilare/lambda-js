@@ -53,6 +53,8 @@ E=([a,b],Γ=[])=>b?Γ[e]||E(a,Γ)(E(b,Γ)):x=>E(e[2],[x,...Γ])                 
 E=([a,b,c],Γ=[])=>b?Γ[e]||E(a,Γ)(E(b,Γ)):x=>E(c,[x,...Γ])                                         ;return E }]
     , [reprZ, () => {
 E=([a,b],Γ=[])=>b?a?E(a,Γ)(E(b,Γ)):x=>E(b,[x,...Γ]):Γ[a]                                          ;return E }]
+    , [reprZ, () => {
+E=([a,b],Γ=b)=>b?a?E(a,Γ)(E(b,Γ)):x=>E(b,[x,...Γ]):Γ[a]                                           ;return E }]
     ]
 
 function test() {

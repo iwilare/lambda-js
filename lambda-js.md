@@ -239,4 +239,16 @@ and in its naturally corresponding semantics:
 
 You can consult the files of this small development at [lambda.js](lambda.js) and [lambda-all.js](lambda-all.js).
 
+## Update: 55 characters
+
+On *2026 December 25th*, one more character went away, this time from the default value of the environment:
+
+```js
+E=([a,b],Γ=b)=>b?a?E(a,Γ)(E(b,Γ)):x=>E(b,[x,...Γ]):Γ[a]
+```
+
+The `[]`{.js} was only needed because `...Γ`{.js} has to spread something the first time around, since all the recursive calls already pass their own `Γ`{.js}. Default values in JavaScript can refer to the parameters before them, and in both abstractions and applications `b`{.js} is a subterm, so it is an array and can be spread just as well.
+
+The environment now starts out with some junk, made of pieces of the program itself. New variables are always added at the front, so the indices of a closed term never get that far. The only change in behaviour is with unbound variables: `E([,[1,]])("x")`{.js} now returns `1`{.js} instead of `undefined`{.js}, and `E([0,])`{.js} throws an error. This does not break anything *if terms do not have any unbound variables*, but it does break rule 3, so the 56 character version is still the one that follows all the rules.
+
 *Thank you for reading. Please tell me if you have any further suggestions to improve this!*
